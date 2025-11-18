@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturer Dashboard - Student Grading System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Lecturer Panel</h2>
+                <p id="lecturerName"></p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-section="courses">My Courses</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="scores">Enter Scores</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="AuthManager.logout()">Logout</a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <span id="userName"></span>
+                </div>
+            </div>
+
+            <!-- Courses Section -->
+            <div id="courses-section" class="content-section">
+                <h2>My Courses</h2>
+                <div class="card-grid" id="coursesGrid">
+                    <div class="loading">Loading courses...</div>
+                </div>
+            </div>
+
+            <!-- Scores Section -->
+            <div id="scores-section" class="content-section hidden">
+                <h2>Enter Student Scores</h2>
+                <form id="scoreEntryForm" class="form-grid">
+                    <div class="form-group">
+                        <label for="courseSelect">Select Course</label>
+                        <select id="courseSelect" required>
+                            <option value="">-- Select Course --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionInput">Session</label>
+                        <input type="text" id="sessionInput" placeholder="e.g., 2023/2024" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentIdInput">Student ID</label>
+                        <input type="number" id="studentIdInput" placeholder="Enter Student ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="caScore">CA Score (Max: 30)</label>
+                        <input type="number" id="caScore" min="0" max="30" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="examScore">Exam Score (Max: 70)</label>
+                        <input type="number" id="examScore" min="0" max="70" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-success">Submit Score</button>
+                    </div>
+                </form>
+
+                <div class="mt-20">
+                    <h3>View Course Scores</h3>
+                    <div class="flex gap-10 mb-20">
+                        <select id="viewCourseSelect" class="form-group" style="flex: 1;">
+                            <option value="">-- Select Course --</option>
+                        </select>
+                        <input type="text" id="viewSessionInput" placeholder="Session" style="flex: 1; padding: 12px; border: 2px solid var(--border-color); border-radius: 8px;">
+                        <button class="btn btn-primary" onclick="loadCourseScores()">View Scores</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>CA</th>
+                                    <th>Exam</th>
+                                    <th>Total</th>
+                                    <th>Grade</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scoresTableBody">
+                                <tr><td colspan="7" class="text-center">Select a course to view scores</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button id="publishScoresBtn" class="btn btn-success mt-20 hidden" onclick="publishSelectedScores()">Publish Selected Scores</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/lecturer.js"></script>
+</body>
+</html>
